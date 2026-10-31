@@ -180,6 +180,12 @@ body.home { background: var(--bg); color: var(--text); font: 17px/1.6 var(--body
 .home .tour-panel p { color: var(--muted); }
 .home .tour-control { background: var(--panel-2); border-color: var(--line); color: var(--text); }
 .home .tour-dismiss { color: var(--muted); }
+.home .guided-tour { border: 1px solid var(--accent); border-radius: 999px; background: var(--accent); color: var(--accent-ink); padding: 7px 16px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+.home .guided-tour:hover { filter: brightness(1.08); }
+.home .guided-tour:focus-visible, .home .older-copy button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.home .older-copy { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; margin: 14px 0 0; color: var(--muted); font-size: 14px; }
+.home .older-copy[hidden] { display: none; }
+.home .older-copy button { border: 0; background: none; padding: 0; color: var(--accent); font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .home .tour-highlight { outline: 2px solid var(--accent); outline-offset: -2px; box-shadow: inset 0 0 80px var(--accent-soft); }
 #how-it-works, #features, #targeting, #time-back, #compare, #price, #questions, #download { scroll-margin-top: 20px; }
 

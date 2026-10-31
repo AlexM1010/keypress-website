@@ -2,6 +2,51 @@
   "formatVersion": 1,
   "errors": [
     {
+      "code": "ai-loop",
+      "messageId": "go.d2c13c757ef7f46e282fe9b7",
+      "title": "A step asks Claude in a loop with no limit",
+      "sentence": "\u003cstep\u003e asks Claude inside \u003cstep\u003e, which has no limit on how many times it goes round. A run is stopped when it has spent its AI budget (\u003camount\u003e), and about \u003cn\u003e such runs a month would use up the AI allowance.",
+      "causes": [
+        "An Ask put to Claude, or a Claude does this step, is inside a Repeat that repeats for ever, while or until a condition, or for each item of a list another step makes.",
+        "Every pass asks again and is billed again, so a long list or a condition that never comes true can use the month's AI."
+      ],
+      "fix": [
+        "Ask once, before the Repeat, and use the answer inside it, or ask about the whole list at once.",
+        "Give the Repeat a number of times, or items typed into it, so it has a limit.",
+        "If it has to go round for each item, raise the macro's AI budget on its Start step to what a whole run needs, and keep it low otherwise."
+      ]
+    },
+    {
+      "code": "ai-run-budget",
+      "messageId": "go.ca7d2ad9ff2a989527baaf5c",
+      "title": "A run has used its AI budget",
+      "sentence": "This run has used its AI budget (\u003camount\u003e). Raise the macro's AI budget on its Start step or check why it asks so often.",
+      "causes": [
+        "The run asked Claude more often, or for more, than the budget allows. Each run has one: a tenth of the month's AI allowance unless the macro's Start step names its own.",
+        "An Ask put to Claude, or a Claude does this step, is in a Repeat that goes round more than expected."
+      ],
+      "fix": [
+        "Open the macro's Start step and raise AI budget for each run, if the run really needs that much.",
+        "Otherwise look at why it asks so often: ask once outside the loop, or give the Repeat a limit.",
+        "The rest of the month's AI allowance is untouched, and the next run starts with a fresh budget."
+      ]
+    },
+    {
+      "code": "ai-unattended",
+      "messageId": "go.43a4742b5e5b25437901e5d9",
+      "title": "A macro that starts by itself asks Claude",
+      "sentence": "\u003cstep\u003e asks Claude, and this macro starts by itself, so nobody is there to see it ask. A run is stopped when it has spent its AI budget (\u003camount\u003e), and about \u003cn\u003e such runs a month would use up the AI allowance.",
+      "causes": [
+        "The macro starts on a schedule, when a file arrives, when a window opens, when the clipboard changes or when you sign in to Windows, and it holds an Ask put to Claude or a Claude does this step.",
+        "Each start uses AI, whether or not anyone is watching."
+      ],
+      "fix": [
+        "Check how often the macro starts, and keep it to what the AI allowance can pay for.",
+        "Replace the question with ordinary steps where the answer is always the same.",
+        "Set the macro's AI budget on its Start step to what one run needs."
+      ]
+    },
+    {
       "code": "app-shutting-down",
       "messageId": "go.d34a55107c89b4cc3292eb09",
       "title": "Keypress is closing",

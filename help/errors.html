@@ -8,7 +8,7 @@
   <meta name="description" content="What each Keypress message means, why it happens and what to do about it.">
   <meta name="theme-color" content="#f5f8fb" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0b121c" media="(prefers-color-scheme: dark)">
-  <link rel="icon" href="../assets/keypress-logo.svg"><link rel="stylesheet" href="../page.css?v=d9c7e0d5">
+  <link rel="icon" href="../assets/keypress-logo.svg"><link rel="stylesheet" href="../page.css?v=134fdab1">
   <style>
     .help-content h3{font-size:14px;letter-spacing:1px;text-transform:uppercase;color:var(--link);margin:22px 0 8px}
     .help-content p,.help-content li{line-height:1.7}
@@ -30,6 +30,9 @@
     <p>When Keypress refuses to run a macro it says why, in a sentence. These are those sentences, with the usual causes and what to do. Words in &lt;angle brackets&gt; stand for the part that is specific to your macro.</p>
     <p>Still stuck? Choose <strong>Report…</strong> on the message in the app. You see everything in the report before you send it, and nothing is sent until you press Send; the <a href="../application-privacy.txt">application privacy policy</a> says what a report can hold. Anything still open is on the <a href="known-issues.html">known issues</a> page.</p>
     <ul class="index">
+      <li><a href="#ai-loop">A step asks Claude in a loop with no limit</a></li>
+      <li><a href="#ai-run-budget">A run has used its AI budget</a></li>
+      <li><a href="#ai-unattended">A macro that starts by itself asks Claude</a></li>
       <li><a href="#app-shutting-down">Keypress is closing</a></li>
       <li><a href="#ask-pick">An Ask picks from a list it no longer matches</a></li>
       <li><a href="#authoring-in-progress">Claude is driving the machine</a></li>
@@ -78,6 +81,36 @@
       <li><a href="#wait-screen">A Wait for the screen that cannot finish</a></li>
       <li><a href="#web-request">A macro sends a web request</a></li>
     </ul>
+    <section id="ai-loop">
+      <h2>A step asks Claude in a loop with no limit</h2>
+      <p class="meta">Error code <code>ai-loop</code></p>
+      <h3>What Keypress says</h3>
+      <p class="sentence">&lt;step&gt; asks Claude inside &lt;step&gt;, which has no limit on how many times it goes round. A run is stopped when it has spent its AI budget (&lt;amount&gt;), and about &lt;n&gt; such runs a month would use up the AI allowance.</p>
+      <h3>Why it happens</h3>
+      <ul><li>An Ask put to Claude, or a Claude does this step, is inside a Repeat that repeats for ever, while or until a condition, or for each item of a list another step makes.</li><li>Every pass asks again and is billed again, so a long list or a condition that never comes true can use the month&#39;s AI.</li></ul>
+      <h3>What to do</h3>
+      <ol><li>Ask once, before the Repeat, and use the answer inside it, or ask about the whole list at once.</li><li>Give the Repeat a number of times, or items typed into it, so it has a limit.</li><li>If it has to go round for each item, raise the macro&#39;s AI budget on its Start step to what a whole run needs, and keep it low otherwise.</li></ol>
+    </section>
+    <section id="ai-run-budget">
+      <h2>A run has used its AI budget</h2>
+      <p class="meta">Error code <code>ai-run-budget</code></p>
+      <h3>What Keypress says</h3>
+      <p class="sentence">This run has used its AI budget (&lt;amount&gt;). Raise the macro&#39;s AI budget on its Start step or check why it asks so often.</p>
+      <h3>Why it happens</h3>
+      <ul><li>The run asked Claude more often, or for more, than the budget allows. Each run has one: a tenth of the month&#39;s AI allowance unless the macro&#39;s Start step names its own.</li><li>An Ask put to Claude, or a Claude does this step, is in a Repeat that goes round more than expected.</li></ul>
+      <h3>What to do</h3>
+      <ol><li>Open the macro&#39;s Start step and raise AI budget for each run, if the run really needs that much.</li><li>Otherwise look at why it asks so often: ask once outside the loop, or give the Repeat a limit.</li><li>The rest of the month&#39;s AI allowance is untouched, and the next run starts with a fresh budget.</li></ol>
+    </section>
+    <section id="ai-unattended">
+      <h2>A macro that starts by itself asks Claude</h2>
+      <p class="meta">Error code <code>ai-unattended</code></p>
+      <h3>What Keypress says</h3>
+      <p class="sentence">&lt;step&gt; asks Claude, and this macro starts by itself, so nobody is there to see it ask. A run is stopped when it has spent its AI budget (&lt;amount&gt;), and about &lt;n&gt; such runs a month would use up the AI allowance.</p>
+      <h3>Why it happens</h3>
+      <ul><li>The macro starts on a schedule, when a file arrives, when a window opens, when the clipboard changes or when you sign in to Windows, and it holds an Ask put to Claude or a Claude does this step.</li><li>Each start uses AI, whether or not anyone is watching.</li></ul>
+      <h3>What to do</h3>
+      <ol><li>Check how often the macro starts, and keep it to what the AI allowance can pay for.</li><li>Replace the question with ordinary steps where the answer is always the same.</li><li>Set the macro&#39;s AI budget on its Start step to what one run needs.</li></ol>
+    </section>
     <section id="app-shutting-down">
       <h2>Keypress is closing</h2>
       <p class="meta">Error code <code>app-shutting-down</code></p>

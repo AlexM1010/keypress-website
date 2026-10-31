@@ -100,15 +100,31 @@ async function act(action,signal){
 stop.addEventListener('click',()=>{hostRun.abort();send('stop');});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&running){hostRun.abort();send('stop');}});
 dismiss.addEventListener('click',()=>panel.hidden=true);
-document.getElementById('reset-tour').addEventListener('click',()=>{
+// Opening the editor afresh: any run is stopped, the task area is put back, and the editor's own
+// address says what to open (reset: the starting macro; guided: the guided tour, which then runs).
+function reopenEditor(change){
  hostRun.abort();send('stop');running=false;panel.hidden=true;taskArea.hidden=true;resetTask();
  document.querySelectorAll('.tour-highlight').forEach(el=>el.classList.remove('tour-highlight'));
- const resetURL=new URL(editor.src);resetURL.searchParams.set('reset','1');editor.src=resetURL.href;
+ const url=new URL(editor.src);url.searchParams.delete('reset');url.searchParams.delete('guided');change(url.searchParams);editor.src=url.href;
+}
+document.getElementById('reset-tour').addEventListener('click',()=>reopenEditor(params=>params.set('reset','1')));
+document.getElementById('guided-tour').addEventListener('click',()=>{
+ reopenEditor(params=>params.set('guided','1'));
+ document.getElementById('playground').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});
 });
+// An older saved copy this version cannot open is left alone; the editor opens the starting macro
+// and says so here, quietly, with a way to remove it.
+const olderCopy=document.getElementById('older-copy'),olderCopyText=document.getElementById('older-copy-text');
+const olderCopyMessage=olderCopyText.textContent;
+document.getElementById('older-copy-remove').addEventListener('click',()=>send('remove-older-copy'));
+document.getElementById('older-copy-dismiss').addEventListener('click',()=>{olderCopy.hidden=true;});
 document.querySelectorAll('[data-tour-target]').forEach(button=>button.addEventListener('click',()=>navigate(button.dataset.tourTarget)));
 window.addEventListener('message',async event=>{
  if(event.origin!==location.origin||event.source!==editor.contentWindow||event.data?.channel!=='keypress-tour')return;
  const data=event.data;
+ if(data.type==='older-copy'){olderCopyText.textContent=olderCopyMessage;olderCopy.hidden=false;return;}
+ if(data.type==='older-copy-failed'){olderCopyText.textContent='The older copy could not be removed: '+String(data.message||'try again.').slice(0,200);olderCopy.hidden=false;return;}
+ if(data.type==='older-copy-removed'){olderCopy.hidden=true;reopenEditor(()=>{});return;}
  if(data.type==='started'){
   taskArea.hidden=false;
   hostRun.abort();hostRun=new AbortController();running=true;panel.hidden=false;stop.hidden=false;dismiss.hidden=true;
