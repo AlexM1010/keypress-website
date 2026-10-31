@@ -6,58 +6,75 @@
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Error help — Keypress</title>
   <meta name="description" content="What each Keypress message means, why it happens and what to do about it.">
-  <link rel="icon" href="../assets/keypress-logo.svg"><link rel="stylesheet" href="../style.css?v=015b497212e304e92a2a856e849895299030141f">
+  <meta name="theme-color" content="#f5f8fb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0b121c" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="../assets/keypress-logo.svg"><link rel="stylesheet" href="../page.css?v=d9c7e0d5">
   <style>
-    .help-content{max-width:800px;padding-top:150px;padding-bottom:100px}
-    .help-content h1{font-size:clamp(38px,7vw,64px);line-height:1.1;margin:20px 0}
-    .help-content h2{font-size:24px;line-height:1.3;margin:44px 0 12px}
-    .help-content h3{font-size:14px;letter-spacing:1px;text-transform:uppercase;color:#77dce6;margin:22px 0 8px}
-    .help-content p,.help-content li{color:#a8c8d8;line-height:1.7}
+    .help-content h3{font-size:14px;letter-spacing:1px;text-transform:uppercase;color:var(--link);margin:22px 0 8px}
+    .help-content p,.help-content li{line-height:1.7}
     .help-content p{margin:12px 0}
-    .help-content ul,.help-content ol{margin:8px 0;padding-left:22px}
-    .help-content a{color:#77dce6;text-decoration:underline;text-underline-offset:4px}
-    .help-content .eyebrow{color:#77dce6}
-    .help-content code{font-family:ui-monospace,Consolas,monospace;font-size:.92em;color:#edf4fa}
-    .help-content .sentence{border-left:3px solid #293a4b;padding:4px 0 4px 14px;margin:12px 0}
+    .help-content h2{margin:44px 0 12px}
+    .help-content .sentence{border-left:3px solid var(--line);padding:4px 0 4px 14px;margin:12px 0}
     .help-content .index{columns:2;column-gap:32px;padding-left:18px}
-    .help-content .meta{font-size:13px;color:#8aa4b8}
-    .help-content .issue{border:1px solid #293a4b;border-radius:8px;padding:6px 20px 14px;margin:18px 0;background:#182331}
-    @media (max-width:640px){.help-content{padding-left:20px;padding-right:20px}.help-content .index{columns:1}}
+    .help-content .meta{font-size:13px;color:var(--faint)}
+    .help-content .issue{border:1px solid var(--line);border-radius:8px;padding:6px 20px 14px;margin:18px 0;background:var(--panel)}
+    @media (max-width:640px){.help-content .index{columns:1}}
   </style>
+<link rel="stylesheet" href="../site-header.css">
 </head>
 <body>
-  <header class="nav"><a class="brand" href="../" aria-label="Keypress home"><img class="brand-logo" src="../assets/keypress-logo.svg" alt=""><span class="brand-word">eypress</span><span class="brand-dot">.</span></a><a class="button small" href="../">Back to the showcase ↗</a></header>
-  <main class="section-wrap help-content">
+  <header class="kp-header"><a class="kp-brand" href="https://keypress.download/" aria-label="Keypress home"><svg aria-hidden="true" viewBox="0 0 276.74 344.28"><path fill="#337fa4" d="M30.81,0h32.95c16.93,0,30.68,13.75,30.68,30.68v280.86c0,18.07-14.67,32.74-32.74,32.74h-30.77c-17.08,0-30.94-13.86-30.94-30.94V30.81C0,13.81,13.81,0,30.81,0Z" transform="translate(94.45 344.28) rotate(180)"/><path fill="#80c8e3" opacity=".7" d="M93.05,224.12l-30.07-29.71c-10.18-9.44-10.77-25.34-1.34-35.51L197.97,11.91c9.44-10.18,25.34-10.77,35.51-1.34l30.47,28.26c10.18,9.44,10.77,25.34,1.34,35.51l-136.32,146.99c-9.44,10.18-25.74,12.22-35.92,2.79Z"/><path fill="#80c8e3" opacity=".7" d="M238.13,333.13l31.25-31.25c9.81-9.81,9.81-25.72,0-35.54L129.3,126.27c-9.81-9.81-26.26-11.06-36.07-1.25l-30.71,32.49c-9.81,9.81-10.06,26.01-.24,35.82l140.32,139.79c9.81,9.81,25.72,9.81,35.54,0Z"/><path fill="#43c8d9" opacity=".7" d="M94.53,123.71l-.15,101.62s17.8,12.42,34.59-4l45.94-49.28-43.99-43.73s-15.26-19.02-36.38-4.61"/><path fill="#1b7fca" d="M94.38,225.33l-26.25-25.95s-29.25-21.97-.6-47.02l27-28.65-.15,101.62Z"/><path fill="#43c8d9" opacity=".7" d="M94.58,123.26l-.08,195.44s-3.44,21.59-22.87,24.73l-19.6.16-.88-157.58s-2.11-16.01,14.57-32.22c16.67-16.21,28.86-30.53,28.86-30.53Z"/></svg><span class="kp-word">eypress</span><span class="kp-dot">.</span></a><nav class="kp-desktop" aria-label="Main navigation"><a href="https://keypress.download/#how-it-works">How it works</a><a href="https://keypress.download/#playground">Try it</a><a href="https://keypress.download/#price">Price</a><a href="https://keypress.download/guides/index.html">Guides</a><a href="https://support.keypress.download/requests">Requests</a><a href="https://support.keypress.download/roadmap">Roadmap</a></nav><a class="kp-download" href="https://keypress.download/#playground">Try it free</a><details class="kp-menu"><summary>Menu</summary><nav aria-label="Mobile navigation"><a href="https://keypress.download/#how-it-works">How it works</a><a href="https://keypress.download/#playground">Try it</a><a href="https://keypress.download/#price">Price</a><a href="https://keypress.download/guides/index.html">Guides</a><a href="https://support.keypress.download/requests">Requests</a><a href="https://support.keypress.download/roadmap">Roadmap</a></nav></details></header>
+  <main class="section-wrap doc help-content">
     <div class="eyebrow">HELP</div>
     <h1>Error help.</h1>
     <p>When Keypress refuses to run a macro it says why, in a sentence. These are those sentences, with the usual causes and what to do. Words in &lt;angle brackets&gt; stand for the part that is specific to your macro.</p>
     <p>Still stuck? Choose <strong>Report…</strong> on the message in the app. You see everything in the report before you send it, and nothing is sent until you press Send; the <a href="../application-privacy.txt">application privacy policy</a> says what a report can hold. Anything still open is on the <a href="known-issues.html">known issues</a> page.</p>
     <ul class="index">
       <li><a href="#app-shutting-down">Keypress is closing</a></li>
+      <li><a href="#ask-pick">An Ask picks from a list it no longer matches</a></li>
       <li><a href="#authoring-in-progress">Claude is driving the machine</a></li>
-      <li><a href="#debug-session-active">A test run is already open</a></li>
+      <li><a href="#claude-does">A step is not repeatable</a></li>
+      <li><a href="#claude-does-values">A Claude step reads values to decide what to do</a></li>
+      <li><a href="#elevated-program">A program the macro uses is running as administrator</a></li>
       <li><a href="#empty-flowchart">The macro has no steps</a></li>
       <li><a href="#field-value">A setting has a value it cannot have</a></li>
+      <li><a href="#fixed-coordinate">A step aims at a place on the screen</a></li>
       <li><a href="#future-version">The macro was saved by a newer version</a></li>
-      <li><a href="#if-fails">A step is set to do something else, and nothing has been added</a></li>
+      <li><a href="#held-at-end">A key or button is held and never let go of</a></li>
+      <li><a href="#if-fails">A macro uses the removed If it fails lane</a></li>
       <li><a href="#invalid-macro-data">The macro could not be read</a></li>
       <li><a href="#join">An If joins values that do not match</a></li>
+      <li><a href="#long-wait">A fixed wait of more than two seconds</a></li>
+      <li><a href="#missing-file">A file or folder the macro needs is not on this computer</a></li>
+      <li><a href="#missing-memory">A memory the macro reads is not stored yet</a></li>
       <li><a href="#missing-picture">A picture a step looks for is not on this computer</a></li>
+      <li><a href="#missing-program">A program the macro opens is not on this computer</a></li>
       <li><a href="#missing-secret">A step types a secret that is not saved</a></li>
+      <li><a href="#missing-setting">A step is missing something it needs</a></li>
       <li><a href="#no-start-node">There is no Start to begin at</a></li>
+      <li><a href="#older-version">The macro was saved by an earlier test build</a></li>
       <li><a href="#open-app-path">Open app starts something unusual</a></li>
+      <li><a href="#picture-scale">A picture was taken at another display scale</a></li>
       <li><a href="#recording-in-progress">A recording is in progress</a></li>
       <li><a href="#reference">A step uses a value that is not there</a></li>
+      <li><a href="#remote-desktop">The target is inside a remote desktop</a></li>
       <li><a href="#repeat-condition-static">A Repeat&#39;s condition cannot change</a></li>
       <li><a href="#repeat-forever">A Repeat that never ends</a></li>
       <li><a href="#repeat-items">A Repeat walks the wrong kind of list</a></li>
+      <li><a href="#repeated-steps">The same steps, one after another</a></li>
       <li><a href="#retry">&quot;Try again&quot; is not available on this step</a></li>
       <li><a href="#run-script">A macro runs a PowerShell script</a></li>
       <li><a href="#skipped-node">A step is turned off in a way that cannot work</a></li>
+      <li><a href="#start-trigger">A Start needs its trigger settings</a></li>
+      <li><a href="#start-with-windows">A Start waits for an event, but Keypress may not be open</a></li>
       <li><a href="#stop-repeating">Stop repeating is outside a Repeat</a></li>
       <li><a href="#structure">The steps are not joined up in a way Keypress can run</a></li>
+      <li><a href="#target-miss">The target could not be found</a></li>
+      <li><a href="#trigger-folder">A watched folder is not available</a></li>
+      <li><a href="#trigger-frequent">A schedule starts very often</a></li>
       <li><a href="#unknown-field">A step has a setting this version does not know</a></li>
       <li><a href="#unknown-node-type">A step is not one this version knows</a></li>
+      <li><a href="#unknown-window">The window the macro looks for is not open</a></li>
       <li><a href="#wait-screen">A Wait for the screen that cannot finish</a></li>
       <li><a href="#web-request">A macro sends a web request</a></li>
     </ul>
@@ -71,6 +88,16 @@
       <h3>What to do</h3>
       <ol><li>Start Keypress again and run the macro. Nothing was started.</li></ol>
     </section>
+    <section id="ask-pick">
+      <h2>An Ask picks from a list it no longer matches</h2>
+      <p class="meta">Error code <code>ask-pick</code></p>
+      <h3>What Keypress says</h3>
+      <p class="sentence">&lt;step&gt;: &lt;reason&gt;.</p>
+      <h3>Why it happens</h3>
+      <ul><li>The step that makes the list was changed after the Ask was set up, so the columns the Ask remembers are not the list&#39;s.</li><li>The Ask hides a column the list does not have, or hides every column.</li><li>The list has more columns than a question can show.</li></ul>
+      <h3>What to do</h3>
+      <ol><li>Pick the list again in the Ask so it takes the columns the list has, then choose which to show.</li></ol>
+    </section>
     <section id="authoring-in-progress">
       <h2>Claude is driving the machine</h2>
       <p class="meta">Error code <code>authoring-in-progress</code></p>
@@ -81,15 +108,35 @@
       <h3>What to do</h3>
       <ol><li>Stop the session with the Stop button in the Assistant panel, then run the macro.</li></ol>
     </section>
-    <section id="debug-session-active">
-      <h2>A test run is already open</h2>
-      <p class="meta">Error code <code>debug-session-active</code></p>
+    <section id="claude-does">
+      <h2>A step is not repeatable</h2>
+      <p class="meta">Error code <code>claude-does</code></p>
       <h3>What Keypress says</h3>
-      <p class="sentence">a debugger session is already attached to run &lt;run&gt;: stop it before starting another</p>
+      <p class="sentence">&lt;step&gt; is not repeatable: Claude decides what to do each run.</p>
       <h3>Why it happens</h3>
-      <ul><li>Only one test run with a debugger can be open at a time, and one is still attached to an earlier run.</li></ul>
+      <ul><li>A Claude does this step is in the macro. It hands a task to Claude every time the macro runs, so what it does can differ from one run to the next.</li></ul>
       <h3>What to do</h3>
-      <ol><li>Stop the test run in the Test run tab, then start the new one.</li></ol>
+      <ol><li>Press Ask Claude on the message: Claude can often replace the step with ordinary steps that do the same thing every time.</li><li>If the step has to stay, give it a done-when check, a small limit on actions and time, and only the windows it needs.</li></ol>
+    </section>
+    <section id="claude-does-values">
+      <h2>A Claude step reads values to decide what to do</h2>
+      <p class="meta">Error code <code>claude-does-values</code></p>
+      <h3>What Keypress says</h3>
+      <p class="sentence">&lt;step&gt; builds its task from values other steps make, so text from the screen, a file or the web can steer Claude.</p>
+      <h3>Why it happens</h3>
+      <ul><li>The task of a Claude does this step includes a value another step made, such as text read from the screen, the clipboard, a file or a web page.</li><li>Whoever controls that text controls part of what Claude is told to do, and Claude has the mouse and keyboard in the windows the step names.</li><li>A run started from a hotkey, the tray or the command line refuses the step for this reason; only a run from the editor goes ahead.</li></ul>
+      <h3>What to do</h3>
+      <ol><li>Write the task in your own words, and let ordinary steps read and check the value first.</li><li>If the value has to be in the task, keep the step to the one window it needs and keep its limits small.</li></ol>
+    </section>
+    <section id="elevated-program">
+      <h2>A program the macro uses is running as administrator</h2>
+      <p class="meta">Error code <code>elevated-program</code></p>
+      <h3>What Keypress says</h3>
+      <p class="sentence">&lt;step&gt;: &lt;program&gt; is running as administrator now, so Keypress cannot type or click in it unless Keypress is started as administrator too.</p>
+      <h3>Why it happens</h3>
+      <ul><li>Windows does not let a program send keys or clicks to a window that was started with Run as administrator, unless it is running as administrator too.</li></ul>
+      <h3>What to do</h3>
+      <ol><li>Close the program and start it normally, without Run as administrator.</li><li>Or start Keypress as administrator (right-click Keypress and choose Run as administrator).</li></ol>
     </section>
     <section id="empty-flowchart">
       <h2>The macro has no steps</h2>
@@ -111,6 +158,16 @@
       <h3>What to do</h3>
       <ol><li>Open the step and choose the setting again from its list.</li></ol>
     </section>
+    <section id="fixed-coordinate">
+      <h2>A step aims at a place on the screen</h2>
+      <p class="meta">Error code <code>fixed-coordinate</code></p>
+      <h3>What Keypress says</h3>
+      <p class="sentence">&lt;step&gt; aims at a fixed place on the screen as well as other ways of finding it.</p>
+      <h3>Why it happens</h3>
+      <ul><li>One of the ways of finding the target is a screen position, which always answers, so the ways of finding it that come after it are never tried and the step cannot fail to find it.</li><li>A screen position is wrong as soon as the window moves, the screen changes size, or the thing is not where it was.</li></ul>
+      <h3>What to do</h3>
+      <ol><li>Remove the screen position, so the control is found by its name, its text or a picture.</li><li>Keep it only for something nothing else can name, such as a canvas or a remote desktop, and put it last.</li></ol>
+    </section>
     <section id="future-version">
       <h2>The macro was saved by a newer version</h2>
       <p class="meta">Error code <code>future-version</code></p>
@@ -121,15 +178,25 @@
       <h3>What to do</h3>
       <ol><li>Update Keypress and open the macro again.</li><li>Opening it in this version would run something other than what was saved, so Keypress will not.</li></ol>
     </section>
+    <section id="held-at-end">
+      <h2>A key or button is held and never let go of</h2>
+      <p class="meta">Error code <code>held-at-end</code></p>
+      <h3>What Keypress says</h3>
+      <p class="sentence">&lt;step&gt; holds something down that nothing lets go of before the macro ends.</p>
+      <h3>Why it happens</h3>
+      <ul><li>A Hold presses a key or a mouse button and leaves it down for a later step to let go of, and no step on the macro&#39;s main path does.</li><li>A recording that ended while a key or a button was still down can leave one behind.</li></ul>
+      <h3>What to do</h3>
+      <ol><li>Add a Release for it where the macro should let go.</li><li>Leave it if the end of the macro is where you mean to let go: Keypress lets go of everything the macro holds when the run ends, however it ends.</li></ol>
+    </section>
     <section id="if-fails">
-      <h2>A step is set to do something else, and nothing has been added</h2>
+      <h2>A macro uses the removed If it fails lane</h2>
       <p class="meta">Error code <code>if-fails</code></p>
       <h3>What Keypress says</h3>
-      <p class="sentence">&lt;step&gt;: If it fails is set to do something else, but nothing has been added to do yet.</p>
+      <p class="sentence">&lt;macro&gt; has a step set to do something else when it fails, which Keypress no longer has: a step now carries on, and an If checks whether it worked. The file has been kept unchanged.</p>
       <h3>Why it happens</h3>
-      <ul><li>A step is set to &quot;Do something else&quot; when it fails, but its If it fails lane is still empty.</li></ul>
+      <ul><li>The macro was saved by an earlier build with a step set to &quot;Do something else&quot; when it fails, with its own If it fails lane.</li></ul>
       <h3>What to do</h3>
-      <ol><li>Add the steps to run instead to the step&#39;s If it fails lane, or set the step to stop the macro or carry on without it. Until then it carries on, as if it were set to carry on without it.</li></ol>
+      <ol><li>Keypress cannot open this macro as it is. Build the same recovery in a new macro: set the step to carry on, then add an If after it that checks the step&#39;s worked value is no, and put the recovery steps in its Then lane.</li></ol>
     </section>
     <section id="invalid-macro-data">
       <h2>The macro could not be read</h2>
@@ -151,6 +218,36 @@
       <h3>What to do</h3>
       <ol><li>Open the If and remove the join, or change the steps in the lanes so both make the same kind of value.</li></ol>
     </section>
+    <section id="long-wait">
+      <h2>A fixed wait of more than two seconds</h2>
+      <p class="meta">Error code <code>long-wait</code></p>
+      <h3>What Keypress says</h3>
+      <p class="sentence">&lt;step&gt; waits a fixed time of more than two seconds.</p>
+      <h3>Why it happens</h3>
+      <ul><li>A fixed wait is the same on a fast day and a slow one, so it is either too short and the macro breaks, or too long and every run pays for it.</li></ul>
+      <h3>What to do</h3>
+      <ol><li>Wait for what you are waiting for: a Wait until the thing appears, or a Wait until it disappears.</li><li>If nothing on the screen shows it, shorten the wait as far as the application allows.</li></ol>
+    </section>
+    <section id="missing-file">
+      <h2>A file or folder the macro needs is not on this computer</h2>
+      <p class="meta">Error code <code>missing-file</code></p>
+      <h3>What Keypress says</h3>
+      <p class="sentence">&lt;step&gt; needs a file or folder, which is not on this computer.</p>
+      <h3>Why it happens</h3>
+      <ul><li>The file or folder was moved, renamed or deleted, or its drive is not connected.</li><li>A step that writes a file needs the folder to be there already: it does not create folders.</li></ul>
+      <h3>What to do</h3>
+      <ol><li>Open the step and choose the file or folder again, or reconnect the drive.</li><li>A macro that starts by itself does not begin while this is missing; Keypress tells you instead.</li></ol>
+    </section>
+    <section id="missing-memory">
+      <h2>A memory the macro reads is not stored yet</h2>
+      <p class="meta">Error code <code>missing-memory</code></p>
+      <h3>What Keypress says</h3>
+      <p class="sentence">&lt;step&gt; reads a memory that is not stored yet.</p>
+      <h3>Why it happens</h3>
+      <ul><li>Nothing has put anything in that memory yet.</li><li>The memory was deleted or renamed in Memory.</li></ul>
+      <h3>What to do</h3>
+      <ol><li>Add the memory in Memory, or have a Write step in the macro store it first.</li><li>Nothing else is needed if an empty value is what this step should read the first time.</li></ol>
+    </section>
     <section id="missing-picture">
       <h2>A picture a step looks for is not on this computer</h2>
       <p class="meta">Error code <code>missing-picture</code></p>
@@ -160,6 +257,16 @@
       <ul><li>The macro was copied to another computer without its pictures.</li><li>The picture file was moved or deleted.</li></ul>
       <h3>What to do</h3>
       <ol><li>Pick the target again so the picture is taken afresh, or let the other ways of finding it do the work.</li></ol>
+    </section>
+    <section id="missing-program">
+      <h2>A program the macro opens is not on this computer</h2>
+      <p class="meta">Error code <code>missing-program</code></p>
+      <h3>What Keypress says</h3>
+      <p class="sentence">&lt;step&gt; opens the program, which is not on this computer.</p>
+      <h3>Why it happens</h3>
+      <ul><li>The program was uninstalled, moved or updated to a different folder.</li><li>The macro was made on another computer, where the program is somewhere else.</li></ul>
+      <h3>What to do</h3>
+      <ol><li>Open the step and choose the program again, or install it again.</li><li>A macro that starts by itself does not begin while this is missing; Keypress tells you instead.</li></ol>
     </section>
     <section id="missing-secret">
       <h2>A step types a secret that is not saved</h2>
@@ -171,6 +278,16 @@
       <h3>What to do</h3>
       <ol><li>Open Settings, add the secret again under the same name, and run the macro.</li></ol>
     </section>
+    <section id="missing-setting">
+      <h2>A step is missing something it needs</h2>
+      <p class="meta">Error code <code>missing-setting</code></p>
+      <h3>What Keypress says</h3>
+      <p class="sentence">&lt;step&gt; needs &lt;something&gt;.</p>
+      <h3>Why it happens</h3>
+      <ul><li>The step was added and its settings were not finished: a Move with nowhere to go, an Open app with no program, a Window with no title.</li><li>The value it was reading from was removed, or the setting was cleared.</li></ul>
+      <h3>What to do</h3>
+      <ol><li>Open the step and fill in the setting the message names.</li><li>If the step is not needed yet, turn it off and the macro will walk past it.</li></ol>
+    </section>
     <section id="no-start-node">
       <h2>There is no Start to begin at</h2>
       <p class="meta">Error code <code>no-start-node</code></p>
@@ -180,6 +297,16 @@
       <ul><li>The macro has no Start step, or it was deleted.</li><li>A hotkey or a button names a Start that has since been removed from the macro.</li></ul>
       <h3>What to do</h3>
       <ol><li>Add a Start step and put the first step after it.</li><li>If a hotkey was set on a Start you deleted, set it again on the one that remains.</li></ol>
+    </section>
+    <section id="older-version">
+      <h2>The macro was saved by an earlier test build</h2>
+      <p class="meta">Error code <code>older-version</code></p>
+      <h3>What Keypress says</h3>
+      <p class="sentence">&lt;macro&gt; was made by an earlier test build of Keypress and is saved in file format version &lt;n&gt;. This build reads only version &lt;m&gt;</p>
+      <h3>Why it happens</h3>
+      <ul><li>The macro was saved in a file format, or with a step version, that this build of Keypress no longer reads.</li><li>Keypress has not been released yet, so an earlier test build&#39;s files are not converted.</li></ul>
+      <h3>What to do</h3>
+      <ol><li>Open the macro in the test build that made it, or build it again here.</li><li>The file has been left exactly as it was, so nothing is lost.</li></ol>
     </section>
     <section id="open-app-path">
       <h2>Open app starts something unusual</h2>
@@ -191,6 +318,16 @@
       <h3>What to do</h3>
       <ol><li>Only keep the step if you know what the file does and trust where the macro came from.</li></ol>
     </section>
+    <section id="picture-scale">
+      <h2>A picture was taken at another display scale</h2>
+      <p class="meta">Error code <code>picture-scale</code></p>
+      <h3>What Keypress says</h3>
+      <p class="sentence">&lt;step&gt; finds its target by a picture taken at a display scale that no display has now.</p>
+      <h3>Why it happens</h3>
+      <ul><li>The picture was taken on a display with a different scale (for example 125% on a laptop) from every display connected now.</li></ul>
+      <h3>What to do</h3>
+      <ol><li>Nothing, if the step still finds its target: Keypress resizes the picture to match.</li><li>If it stops finding it, pick the target again on this display so the picture is taken afresh.</li></ol>
+    </section>
     <section id="recording-in-progress">
       <h2>A recording is in progress</h2>
       <p class="meta">Error code <code>recording-in-progress</code></p>
@@ -199,17 +336,27 @@
       <h3>Why it happens</h3>
       <ul><li>You started a recording and have not stopped it.</li><li>A macro was started from its hotkey or the tray while you were recording.</li></ul>
       <h3>What to do</h3>
-      <ol><li>Stop the recording, with the Stop recording button or its stop key, then run the macro.</li></ol>
+      <ol><li>Stop the recording, with the Stop recording button or by pressing Esc twice, then run the macro.</li></ol>
     </section>
     <section id="reference">
       <h2>A step uses a value that is not there</h2>
       <p class="meta">Error code <code>reference</code></p>
       <h3>What Keypress says</h3>
-      <p class="sentence">&lt;step&gt; uses &lt;value&gt;, which is made later / by a step that is not there / inside a lane that may not run.</p>
+      <p class="sentence">&lt;step&gt; uses &#39;&lt;value&gt;&#39;, which is made inside the Repeat above / in only one lane of the If above / later in the macro / on a path that may not run before this step, so it may not exist here.</p>
       <h3>Why it happens</h3>
-      <ul><li>The value is made by a step further down, so it does not exist yet when this step runs.</li><li>The step that makes the value was deleted, or the value is made inside an If or a Repeat and read after it.</li><li>The value is a different kind than the setting takes, such as text where a number is needed.</li></ul>
+      <ul><li>The value is made by a step further down, so it does not exist yet when this step runs.</li><li>The value is made inside a Repeat, an If lane or a Group and read after it: the Repeat may have run no pass, and an If may have taken the other lane.</li><li>The step that makes the value was deleted.</li><li>The value is a different kind than the setting takes, such as text where a number is needed.</li></ul>
       <h3>What to do</h3>
-      <ol><li>Pick the value again from the list in the step: it offers only the values that are certain to exist at that point.</li><li>Move the step that makes the value above the one that uses it, or read it inside the same lane.</li></ol>
+      <ol><li>For a value made in a Repeat, use the Repeat&#39;s last one (the message names it, as &#39;Last Rows&#39;): the issues list swaps it in with one click.</li><li>Move this step into the Repeat or the lane that makes the value, or have both lanes of an If make it and join them.</li><li>Move the step that makes the value above the one that uses it.</li><li>Pick the value again from the list in the step: it offers only the values that are certain to exist at that point.</li></ol>
+    </section>
+    <section id="remote-desktop">
+      <h2>The target is inside a remote desktop</h2>
+      <p class="meta">Error code <code>remote-desktop</code></p>
+      <h3>What Keypress says</h3>
+      <p class="sentence">This is a remote desktop: Keypress can only find what is on screen (words and pictures), not controls.</p>
+      <h3>Why it happens</h3>
+      <ul><li>A remote desktop client exposes its own window controls, not the controls on the other computer.</li></ul>
+      <h3>What to do</h3>
+      <ol><li>Pick the target again inside the remote desktop. Use visible words or a picture instead of a control&#39;s name or identity.</li></ol>
     </section>
     <section id="repeat-condition-static">
       <h2>A Repeat&#39;s condition cannot change</h2>
@@ -241,6 +388,16 @@
       <h3>What to do</h3>
       <ol><li>Pick the list again in the Repeat so it takes the kind the list holds.</li></ol>
     </section>
+    <section id="repeated-steps">
+      <h2>The same steps, one after another</h2>
+      <p class="meta">Error code <code>repeated-steps</code></p>
+      <h3>What Keypress says</h3>
+      <p class="sentence">&lt;step&gt; is followed by steps just like it.</p>
+      <h3>Why it happens</h3>
+      <ul><li>A step, or a short run of steps, appears three or more times in a row with the same settings, which is a Repeat written out by hand.</li></ul>
+      <h3>What to do</h3>
+      <ol><li>Put the steps in a Repeat and set how many times, or what to go through.</li><li>If each one differs, a Repeat over a list of the values is shorter and copes with a list that is longer next time.</li></ol>
+    </section>
     <section id="retry">
       <h2>&quot;Try again&quot; is not available on this step</h2>
       <p class="meta">Error code <code>retry</code></p>
@@ -271,6 +428,26 @@
       <h3>What to do</h3>
       <ol><li>Turn the step back on.</li></ol>
     </section>
+    <section id="start-trigger">
+      <h2>A Start needs its trigger settings</h2>
+      <p class="meta">Error code <code>start-trigger</code></p>
+      <h3>What Keypress says</h3>
+      <p class="sentence">&lt;step&gt;: &lt;reason&gt;.</p>
+      <h3>Why it happens</h3>
+      <ul><li>A schedule has no valid time, interval or selected weekdays.</li><li>A watched filename pattern uses more than plain * and ? wildcards, or a window trigger has no title words or program name.</li></ul>
+      <h3>What to do</h3>
+      <ol><li>Open Start and complete the settings for its When choice. Use HH:MM times and a plain filename pattern such as *.csv.</li></ol>
+    </section>
+    <section id="start-with-windows">
+      <h2>A Start waits for an event, but Keypress may not be open</h2>
+      <p class="meta">Error code <code>start-with-windows</code></p>
+      <h3>What Keypress says</h3>
+      <p class="sentence">&lt;step&gt; starts this macro on a schedule, when a file arrives, when a window opens or when text is copied, but Keypress only watches while it is open. Turn on Start with Windows in Settings.</p>
+      <h3>Why it happens</h3>
+      <ul><li>A schedule, file, window or clipboard Start only fires while Keypress is running.</li><li>Start with Windows is off, so after the computer restarts Keypress stays closed until someone opens it.</li></ul>
+      <h3>What to do</h3>
+      <ol><li>Open Settings and turn on Start with Windows, or leave Keypress open whenever the macro should start by itself.</li></ol>
+    </section>
     <section id="stop-repeating">
       <h2>Stop repeating is outside a Repeat</h2>
       <p class="meta">Error code <code>stop-repeating</code></p>
@@ -291,6 +468,36 @@
       <h3>What to do</h3>
       <ol><li>Remove the extra line, or drag the step to where it belongs, so each place leads to one step.</li><li>Repeat a group of steps with a Repeat, never by pointing a line back.</li></ol>
     </section>
+    <section id="target-miss">
+      <h2>The target could not be found</h2>
+      <p class="meta">Error code <code>target-miss</code></p>
+      <h3>What Keypress says</h3>
+      <p class="sentence">The target did not match before the step finished looking.</p>
+      <h3>Why it happens</h3>
+      <ul><li>The target may have moved, changed its name or changed its appearance.</li></ul>
+      <h3>What to do</h3>
+      <ol><li>Choose Pick target again on the failed step, then select the target. Its previous ways of finding it are kept below the new ones.</li></ol>
+    </section>
+    <section id="trigger-folder">
+      <h2>A watched folder is not available</h2>
+      <p class="meta">Error code <code>trigger-folder</code></p>
+      <h3>What Keypress says</h3>
+      <p class="sentence">&lt;step&gt; watches a folder that is not available. Choose an existing folder before relying on this trigger.</p>
+      <h3>Why it happens</h3>
+      <ul><li>The folder was moved or deleted, or its drive is not connected.</li></ul>
+      <h3>What to do</h3>
+      <ol><li>Open Start and choose an existing folder, or reconnect the drive. Keypress must remain open to watch it.</li></ol>
+    </section>
+    <section id="trigger-frequent">
+      <h2>A schedule starts very often</h2>
+      <p class="meta">Error code <code>trigger-frequent</code></p>
+      <h3>What Keypress says</h3>
+      <p class="sentence">&lt;step&gt; starts more often than every minute.</p>
+      <h3>Why it happens</h3>
+      <ul><li>The schedule interval is shorter than one minute.</li></ul>
+      <h3>What to do</h3>
+      <ol><li>Use an interval of at least one minute unless the frequent starts are intentional. A busy Start skips its next delivery.</li></ol>
+    </section>
     <section id="unknown-field">
       <h2>A step has a setting this version does not know</h2>
       <p class="meta">Error code <code>unknown-field</code></p>
@@ -305,11 +512,21 @@
       <h2>A step is not one this version knows</h2>
       <p class="meta">Error code <code>unknown-node-type</code></p>
       <h3>What Keypress says</h3>
-      <p class="sentence">&lt;n&gt; step(s) are of a type this build of Keypress cannot run (&lt;id&gt; (type &lt;type&gt;)): update Keypress, or remove those steps</p>
+      <p class="sentence">&lt;n&gt; step(s) are of a type this build of Keypress cannot run (&lt;id&gt; (type &lt;type&gt;)): update Keypress, or remove those steps / this macro uses a review-queue step, which this version no longer has: remove it to run the macro</p>
       <h3>Why it happens</h3>
-      <ul><li>The macro was made in a newer version of Keypress.</li><li>The macro file was edited by hand, or a step was saved without a type.</li></ul>
+      <ul><li>The macro was made in a newer version of Keypress.</li><li>The macro uses a review-queue step (Add to review queue or Read review queue). Dashboards and review queues were removed; Ask&#39;s Pick from a list replaces them.</li><li>The macro file was edited by hand, or a step was saved without a type.</li></ul>
       <h3>What to do</h3>
-      <ol><li>Update Keypress and open the macro again.</li><li>Or delete the steps the message names.</li></ol>
+      <ol><li>Update Keypress and open the macro again.</li><li>Or delete the steps the message names; a review-queue step cannot be run in any version.</li></ol>
+    </section>
+    <section id="unknown-window">
+      <h2>The window the macro looks for is not open</h2>
+      <p class="meta">Error code <code>unknown-window</code></p>
+      <h3>What Keypress says</h3>
+      <p class="sentence">&lt;step&gt; looks for a window or program that is not open now, and no earlier step opens it.</p>
+      <h3>Why it happens</h3>
+      <ul><li>The program is not open yet. Something else may open it before the macro needs it.</li></ul>
+      <h3>What to do</h3>
+      <ol><li>Nothing, if the program will be open when the macro starts.</li><li>Otherwise add an Open app step before this one, so the macro opens it itself.</li></ol>
     </section>
     <section id="wait-screen">
       <h2>A Wait for the screen that cannot finish</h2>

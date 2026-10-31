@@ -1,3 +1,4 @@
+
 document.getElementById('export-flow').addEventListener('click', () => {
   const status = document.getElementById('export-status');
   try {
@@ -102,7 +103,7 @@ dismiss.addEventListener('click',()=>panel.hidden=true);
 document.getElementById('reset-tour').addEventListener('click',()=>{
  hostRun.abort();send('stop');running=false;panel.hidden=true;taskArea.hidden=true;resetTask();
  document.querySelectorAll('.tour-highlight').forEach(el=>el.classList.remove('tour-highlight'));
- editor.src=editor.src;
+ const resetURL=new URL(editor.src);resetURL.searchParams.set('reset','1');editor.src=resetURL.href;
 });
 document.querySelectorAll('[data-tour-target]').forEach(button=>button.addEventListener('click',()=>navigate(button.dataset.tourTarget)));
 window.addEventListener('message',async event=>{
@@ -125,53 +126,96 @@ window.addEventListener('message',async event=>{
  else if(data.type==='error'){panel.hidden=false;end(data.message);}
 });
 
-// Keep illustrative connections attached to their ports at every viewport size.
-const heroStage=document.querySelector('.hero-art');
-const heroWires=heroStage.querySelector('.hero-lines');
-function drawHeroConnections(){
- const stage=heroStage.getBoundingClientRect();if(!stage.width||!stage.height)return;
- heroWires.setAttribute('viewBox','0 0 '+stage.width+' '+stage.height);
- const point=selector=>{const box=heroStage.querySelector(selector).getBoundingClientRect();return {x:box.left+box.width/2-stage.left,y:box.top+box.height/2-stage.top};};
- const connect=(from,to,selector)=>{
-  const a=point(from),b=point(to),r=12,turn=Math.max(a.x+4,Math.min(Math.max(a.x,b.x)+20,stage.width+1)),approach=b.y-18;
-  heroWires.querySelector(selector).setAttribute('d',
-   'M '+a.x+' '+a.y+' H '+turn+' Q '+(turn+r)+' '+a.y+' '+(turn+r)+' '+(a.y+r)+' V '+(approach-r)+' Q '+(turn+r)+' '+approach+' '+turn+' '+approach+' H '+(b.x+r)+' Q '+b.x+' '+approach+' '+b.x+' '+(approach+r)+' V '+b.y);
- };
- connect('.start [data-port=output]','.middle [data-port=input]','[data-connection=first]');
- connect('.middle [data-port=output]','.end [data-port=input]','[data-connection=second]');
-}
-new ResizeObserver(()=>requestAnimationFrame(drawHeroConnections)).observe(heroStage);
-document.fonts.ready.then(drawHeroConnections);
-
-// Motion illustrates the product's flow without moving the real editor.
+// Decorative motion pauses with the footer switch, a reduced-motion setting or a hidden tab.
 const motionPreference=matchMedia('(prefers-reduced-motion: reduce)');
 const motionToggle=document.getElementById('motion-toggle');
 let motionPaused=false;
+const still=()=>motionPaused||motionPreference.matches||document.hidden;
 function updateMotion(){
- document.body.classList.toggle('motion-paused',motionPaused||motionPreference.matches||document.hidden);
+ document.body.classList.toggle('motion-paused',still());
  motionToggle.setAttribute('aria-pressed',String(motionPaused));
  motionToggle.setAttribute('aria-label',motionPaused?'Resume decorative animations':'Pause decorative animations');
  motionToggle.firstChild.textContent=motionPaused?'Motion off':'Motion on';
+ hero.motion();
 }
+
+// The hero: Keypress shows it, reads it and runs it, three times round, then rests on the run.
+// Choosing a stage stops the loop there. With motion paused each stage is a still picture.
+const hero=(()=>{
+ const steps=[...document.querySelectorAll('#hero-list .h-step')];
+ const state=document.getElementById('hero-state'),stateText=document.getElementById('hero-state-text');
+ const keys=document.getElementById('hero-keys'),toast=document.getElementById('hero-toast');
+ const chip=document.getElementById('hero-edit'),name=chip.textContent;
+ const stages=[...document.querySelectorAll('.h-caption button')];
+ let timers=[],rounds=0,stage=2,looping=true;
+ const later=(ms,f)=>timers.push(setTimeout(f,ms));
+ const show=(kind,text)=>{state.dataset.kind=kind;stateText.textContent=text;};
+ function clear(){
+  timers.forEach(clearTimeout);timers=[];
+  steps.forEach(s=>s.classList.remove('h-now','h-did','h-hidden'));
+  chip.classList.remove('h-edit');chip.textContent=name;
+  keys.classList.remove('h-on','h-press');toast.classList.remove('h-on');
+ }
+ function mark(i){stage=i;stages.forEach((b,j)=>j===i?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'));}
+ function picture(i){
+  clear();mark(i);
+  if(i===0)show('rec','Recorded');
+  else if(i===1){chip.classList.add('h-edit');show('','Editing');}
+  else{steps.forEach(s=>s.classList.add('h-did'));show('done','Worked');toast.classList.add('h-on');}
+ }
+ function record(){
+  clear();mark(0);show('rec','Recording');steps.forEach(s=>s.classList.add('h-hidden'));
+  steps.forEach((s,i)=>later(450+i*520,()=>s.classList.remove('h-hidden')));
+  if(looping)later(450+steps.length*520+600,read);
+ }
+ function read(){
+  clear();mark(1);show('','Editing');
+  later(500,()=>{chip.classList.add('h-edit');chip.textContent='order owner';});
+  later(1500,()=>{chip.textContent=name;});
+  later(2600,()=>chip.classList.remove('h-edit'));
+  if(looping)later(3200,run);
+ }
+ function run(){
+  clear();mark(2);show('','Ready');keys.classList.add('h-on');
+  later(700,()=>keys.classList.add('h-press'));
+  later(950,()=>{keys.classList.remove('h-press');show('run','Running');});
+  steps.forEach((s,i)=>later(1100+i*560,()=>{steps.forEach(x=>x.classList.remove('h-now'));s.classList.add('h-now');if(i)steps[i-1].classList.add('h-did');}));
+  const end=1100+steps.length*560;
+  later(end,()=>{steps.forEach(x=>{x.classList.remove('h-now');x.classList.add('h-did');});show('done','Worked');keys.classList.remove('h-on');toast.classList.add('h-on');});
+  if(looping&&++rounds<3)later(end+2600,record);
+ }
+ const play=[record,read,run];
+ stages.forEach((b,i)=>b.addEventListener('click',()=>{looping=false;still()?picture(i):play[i]();}));
+ return {motion(){if(still())picture(stage);else if(looping&&!timers.length)record();}};
+})();
 motionToggle.addEventListener('click',()=>{motionPaused=!motionPaused;updateMotion();});
 motionPreference.addEventListener('change',updateMotion);
 document.addEventListener('visibilitychange',updateMotion);
 updateMotion();
 
-if('IntersectionObserver' in window){
- const reveals=document.querySelectorAll('.section-top,.steps article,.feature,.target-ladder article,.depth-grid article,.privacy-band,.download-inner,.faq-section h2');
- const revealObserver=new IntersectionObserver(entries=>{
-  for(const entry of entries)if(entry.isIntersecting){entry.target.classList.add('revealed');revealObserver.unobserve(entry.target);}
- },{threshold:0.08});
- reveals.forEach(element=>{
-  // Content already on screen is immediately visible, including anchor arrivals.
-  const box=element.getBoundingClientRect();
-  if(box.top<innerHeight&&box.bottom>0)element.classList.add('revealed');
-  element.classList.add('reveal');
-  revealObserver.observe(element);
- });
- const illustrationObserver=new IntersectionObserver(entries=>{
-  for(const entry of entries)entry.target.classList.toggle('motion-visible',entry.isIntersecting);
- },{threshold:0.15});
- document.querySelectorAll('.hero-copy,.hero-art,.feature-art,.value-pipeline,.download-line').forEach(element=>illustrationObserver.observe(element));
+// What people hand over: four examples as tabs, with arrow keys between them.
+const caseTabs=[...document.querySelectorAll('.h-tabs [role=tab]')];
+function chooseCase(tab,focus){
+ for(const t of caseTabs){
+  const on=t===tab;t.setAttribute('aria-selected',String(on));t.tabIndex=on?0:-1;
+  document.getElementById(t.getAttribute('aria-controls')).hidden=!on;
+ }
+ if(focus)tab.focus();
 }
+caseTabs.forEach((tab,i)=>{
+ tab.addEventListener('click',()=>chooseCase(tab));
+ tab.addEventListener('keydown',e=>{
+  const step={ArrowRight:1,ArrowLeft:-1}[e.key];if(!step)return;
+  e.preventDefault();chooseCase(caseTabs[(i+step+caseTabs.length)%caseTabs.length],true);
+ });
+});
+
+// Time back: the visitor's own numbers, 21 working days a month.
+const calcTimes=document.getElementById('calc-times'),calcMins=document.getElementById('calc-mins');
+function timeBack(){
+ document.getElementById('calc-times-out').textContent=calcTimes.value+'×';
+ document.getElementById('calc-mins-out').textContent=calcMins.value+' min';
+ const hours=calcTimes.value*calcMins.value*21/60;
+ document.getElementById('calc-hours').textContent=hours>=10?String(Math.round(hours)):hours.toFixed(1);
+}
+calcTimes.addEventListener('input',timeBack);calcMins.addEventListener('input',timeBack);timeBack();

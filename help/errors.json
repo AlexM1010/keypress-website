@@ -3,6 +3,7 @@
   "errors": [
     {
       "code": "app-shutting-down",
+      "messageId": "go.d34a55107c89b4cc3292eb09",
       "title": "Keypress is closing",
       "sentence": "the app is shutting down",
       "causes": [
@@ -13,7 +14,22 @@
       ]
     },
     {
+      "code": "ask-pick",
+      "messageId": "go.cc2272e91861374e823d9057",
+      "title": "An Ask picks from a list it no longer matches",
+      "sentence": "\u003cstep\u003e: \u003creason\u003e.",
+      "causes": [
+        "The step that makes the list was changed after the Ask was set up, so the columns the Ask remembers are not the list's.",
+        "The Ask hides a column the list does not have, or hides every column.",
+        "The list has more columns than a question can show."
+      ],
+      "fix": [
+        "Pick the list again in the Ask so it takes the columns the list has, then choose which to show."
+      ]
+    },
+    {
       "code": "authoring-in-progress",
+      "messageId": "go.0b7df5b3a1a04311f88a6561",
       "title": "Claude is driving the machine",
       "sentence": "an authoring session is going and Claude is driving the machine: stop it before running a macro, or the two would fight over the mouse and keyboard",
       "causes": [
@@ -25,18 +41,49 @@
       ]
     },
     {
-      "code": "debug-session-active",
-      "title": "A test run is already open",
-      "sentence": "a debugger session is already attached to run \u003crun\u003e: stop it before starting another",
+      "code": "claude-does",
+      "messageId": "go.9ce7df4c3107019414ef0d7d",
+      "title": "A step is not repeatable",
+      "sentence": "\u003cstep\u003e is not repeatable: Claude decides what to do each run.",
       "causes": [
-        "Only one test run with a debugger can be open at a time, and one is still attached to an earlier run."
+        "A Claude does this step is in the macro. It hands a task to Claude every time the macro runs, so what it does can differ from one run to the next."
       ],
       "fix": [
-        "Stop the test run in the Test run tab, then start the new one."
+        "Press Ask Claude on the message: Claude can often replace the step with ordinary steps that do the same thing every time.",
+        "If the step has to stay, give it a done-when check, a small limit on actions and time, and only the windows it needs."
+      ]
+    },
+    {
+      "code": "claude-does-values",
+      "messageId": "go.e3721552b742f8658251daa5",
+      "title": "A Claude step reads values to decide what to do",
+      "sentence": "\u003cstep\u003e builds its task from values other steps make, so text from the screen, a file or the web can steer Claude.",
+      "causes": [
+        "The task of a Claude does this step includes a value another step made, such as text read from the screen, the clipboard, a file or a web page.",
+        "Whoever controls that text controls part of what Claude is told to do, and Claude has the mouse and keyboard in the windows the step names.",
+        "A run started from a hotkey, the tray or the command line refuses the step for this reason; only a run from the editor goes ahead."
+      ],
+      "fix": [
+        "Write the task in your own words, and let ordinary steps read and check the value first.",
+        "If the value has to be in the task, keep the step to the one window it needs and keep its limits small."
+      ]
+    },
+    {
+      "code": "elevated-program",
+      "messageId": "go.a3c9525ce510d8f9e811612f",
+      "title": "A program the macro uses is running as administrator",
+      "sentence": "\u003cstep\u003e: \u003cprogram\u003e is running as administrator now, so Keypress cannot type or click in it unless Keypress is started as administrator too.",
+      "causes": [
+        "Windows does not let a program send keys or clicks to a window that was started with Run as administrator, unless it is running as administrator too."
+      ],
+      "fix": [
+        "Close the program and start it normally, without Run as administrator.",
+        "Or start Keypress as administrator (right-click Keypress and choose Run as administrator)."
       ]
     },
     {
       "code": "empty-flowchart",
+      "messageId": "go.c58ab46f55efaa5a73e0b6c4",
       "title": "The macro has no steps",
       "sentence": "The macro has no steps in it. / the macro has no steps",
       "causes": [
@@ -48,6 +95,7 @@
     },
     {
       "code": "field-value",
+      "messageId": "go.87122a8eb6c3b0f668e6a5e8",
       "title": "A setting has a value it cannot have",
       "sentence": "\u003cstep\u003e: \u003csetting\u003e is \u003cvalue\u003e, and it has to be one of \u003cwords\u003e. / \u003csetting\u003e is \u003cn\u003e, and it cannot be less than \u003cm\u003e.",
       "causes": [
@@ -59,7 +107,22 @@
       ]
     },
     {
+      "code": "fixed-coordinate",
+      "messageId": "go.75337a3d06710974e9a06329",
+      "title": "A step aims at a place on the screen",
+      "sentence": "\u003cstep\u003e aims at a fixed place on the screen as well as other ways of finding it.",
+      "causes": [
+        "One of the ways of finding the target is a screen position, which always answers, so the ways of finding it that come after it are never tried and the step cannot fail to find it.",
+        "A screen position is wrong as soon as the window moves, the screen changes size, or the thing is not where it was."
+      ],
+      "fix": [
+        "Remove the screen position, so the control is found by its name, its text or a picture.",
+        "Keep it only for something nothing else can name, such as a canvas or a remote desktop, and put it last."
+      ]
+    },
+    {
       "code": "future-version",
+      "messageId": "go.df9ab5c73fe3e1d9e1c97f24",
       "title": "The macro was saved by a newer version",
       "sentence": "\u003cmacro\u003e is saved in file format version \u003cn\u003e, and this build of Keypress reads up to version \u003cm\u003e",
       "causes": [
@@ -71,18 +134,34 @@
       ]
     },
     {
-      "code": "if-fails",
-      "title": "A step is set to do something else, and nothing has been added",
-      "sentence": "\u003cstep\u003e: If it fails is set to do something else, but nothing has been added to do yet.",
+      "code": "held-at-end",
+      "messageId": "go.27666b1794748a5f7e39efd4",
+      "title": "A key or button is held and never let go of",
+      "sentence": "\u003cstep\u003e holds something down that nothing lets go of before the macro ends.",
       "causes": [
-        "A step is set to \"Do something else\" when it fails, but its If it fails lane is still empty."
+        "A Hold presses a key or a mouse button and leaves it down for a later step to let go of, and no step on the macro's main path does.",
+        "A recording that ended while a key or a button was still down can leave one behind."
       ],
       "fix": [
-        "Add the steps to run instead to the step's If it fails lane, or set the step to stop the macro or carry on without it. Until then it carries on, as if it were set to carry on without it."
+        "Add a Release for it where the macro should let go.",
+        "Leave it if the end of the macro is where you mean to let go: Keypress lets go of everything the macro holds when the run ends, however it ends."
+      ]
+    },
+    {
+      "code": "if-fails",
+      "messageId": "go.b99704665428b848d3aa21e6",
+      "title": "A macro uses the removed If it fails lane",
+      "sentence": "\u003cmacro\u003e has a step set to do something else when it fails, which Keypress no longer has: a step now carries on, and an If checks whether it worked. The file has been kept unchanged.",
+      "causes": [
+        "The macro was saved by an earlier build with a step set to \"Do something else\" when it fails, with its own If it fails lane."
+      ],
+      "fix": [
+        "Keypress cannot open this macro as it is. Build the same recovery in a new macro: set the step to carry on, then add an If after it that checks the step's worked value is no, and put the recovery steps in its Then lane."
       ]
     },
     {
       "code": "invalid-macro-data",
+      "messageId": "go.f7b629684431c0d90189f755",
       "title": "The macro could not be read",
       "sentence": "invalid macro data: \u003cdetail\u003e",
       "causes": [
@@ -96,6 +175,7 @@
     },
     {
       "code": "join",
+      "messageId": "go.8da39d0c8c1ddb6d82906aca",
       "title": "An If joins values that do not match",
       "sentence": "\u003cstep\u003e joins \u003cname\u003e from \u003cvalue\u003e in Then and \u003cvalue\u003e in Else: the two have to be the same kind of value.",
       "causes": [
@@ -107,7 +187,49 @@
       ]
     },
     {
+      "code": "long-wait",
+      "messageId": "go.467c87b2071fccc703a96676",
+      "title": "A fixed wait of more than two seconds",
+      "sentence": "\u003cstep\u003e waits a fixed time of more than two seconds.",
+      "causes": [
+        "A fixed wait is the same on a fast day and a slow one, so it is either too short and the macro breaks, or too long and every run pays for it."
+      ],
+      "fix": [
+        "Wait for what you are waiting for: a Wait until the thing appears, or a Wait until it disappears.",
+        "If nothing on the screen shows it, shorten the wait as far as the application allows."
+      ]
+    },
+    {
+      "code": "missing-file",
+      "messageId": "go.3f1cdf95fdd9ef3ecf2fb6b9",
+      "title": "A file or folder the macro needs is not on this computer",
+      "sentence": "\u003cstep\u003e needs a file or folder, which is not on this computer.",
+      "causes": [
+        "The file or folder was moved, renamed or deleted, or its drive is not connected.",
+        "A step that writes a file needs the folder to be there already: it does not create folders."
+      ],
+      "fix": [
+        "Open the step and choose the file or folder again, or reconnect the drive.",
+        "A macro that starts by itself does not begin while this is missing; Keypress tells you instead."
+      ]
+    },
+    {
+      "code": "missing-memory",
+      "messageId": "go.14f638cfa12c86715d43478b",
+      "title": "A memory the macro reads is not stored yet",
+      "sentence": "\u003cstep\u003e reads a memory that is not stored yet.",
+      "causes": [
+        "Nothing has put anything in that memory yet.",
+        "The memory was deleted or renamed in Memory."
+      ],
+      "fix": [
+        "Add the memory in Memory, or have a Write step in the macro store it first.",
+        "Nothing else is needed if an empty value is what this step should read the first time."
+      ]
+    },
+    {
       "code": "missing-picture",
+      "messageId": "go.f3fc8322e91144985379ec18",
       "title": "A picture a step looks for is not on this computer",
       "sentence": "\u003cstep\u003e has a way of finding its target by a picture, which is not on this machine.",
       "causes": [
@@ -119,7 +241,22 @@
       ]
     },
     {
+      "code": "missing-program",
+      "messageId": "go.4879ae53cbac65d5c9ecb968",
+      "title": "A program the macro opens is not on this computer",
+      "sentence": "\u003cstep\u003e opens the program, which is not on this computer.",
+      "causes": [
+        "The program was uninstalled, moved or updated to a different folder.",
+        "The macro was made on another computer, where the program is somewhere else."
+      ],
+      "fix": [
+        "Open the step and choose the program again, or install it again.",
+        "A macro that starts by itself does not begin while this is missing; Keypress tells you instead."
+      ]
+    },
+    {
       "code": "missing-secret",
+      "messageId": "go.060f85e6b980ee98a59e5223",
       "title": "A step types a secret that is not saved",
       "sentence": "\u003cstep\u003e is set to type a secret but none is chosen / the secret \u003cname\u003e is not saved on this computer.",
       "causes": [
@@ -131,7 +268,22 @@
       ]
     },
     {
+      "code": "missing-setting",
+      "messageId": "go.a3f41aa9054ff7cc70159f1d",
+      "title": "A step is missing something it needs",
+      "sentence": "\u003cstep\u003e needs \u003csomething\u003e.",
+      "causes": [
+        "The step was added and its settings were not finished: a Move with nowhere to go, an Open app with no program, a Window with no title.",
+        "The value it was reading from was removed, or the setting was cleared."
+      ],
+      "fix": [
+        "Open the step and fill in the setting the message names.",
+        "If the step is not needed yet, turn it off and the macro will walk past it."
+      ]
+    },
+    {
       "code": "no-start-node",
+      "messageId": "go.9d5a66c97f13b25b496789bd",
       "title": "There is no Start to begin at",
       "sentence": "The macro has no Start, so there is nothing to begin at. / the macro has no Start step / no Start step \u003cid\u003e in this macro",
       "causes": [
@@ -144,7 +296,22 @@
       ]
     },
     {
+      "code": "older-version",
+      "messageId": "go.dd32508cb3b80e982c11f765",
+      "title": "The macro was saved by an earlier test build",
+      "sentence": "\u003cmacro\u003e was made by an earlier test build of Keypress and is saved in file format version \u003cn\u003e. This build reads only version \u003cm\u003e",
+      "causes": [
+        "The macro was saved in a file format, or with a step version, that this build of Keypress no longer reads.",
+        "Keypress has not been released yet, so an earlier test build's files are not converted."
+      ],
+      "fix": [
+        "Open the macro in the test build that made it, or build it again here.",
+        "The file has been left exactly as it was, so nothing is lost."
+      ]
+    },
+    {
       "code": "open-app-path",
+      "messageId": "go.a7ebd3d934c9928fbbd08a3f",
       "title": "Open app starts something unusual",
       "sentence": "\u003cstep\u003e opens a script or shortcut rather than a program / a program outside the usual install locations.",
       "causes": [
@@ -156,7 +323,21 @@
       ]
     },
     {
+      "code": "picture-scale",
+      "messageId": "go.61f663ceea45c832c7eb51aa",
+      "title": "A picture was taken at another display scale",
+      "sentence": "\u003cstep\u003e finds its target by a picture taken at a display scale that no display has now.",
+      "causes": [
+        "The picture was taken on a display with a different scale (for example 125% on a laptop) from every display connected now."
+      ],
+      "fix": [
+        "Nothing, if the step still finds its target: Keypress resizes the picture to match.",
+        "If it stops finding it, pick the target again on this display so the picture is taken afresh."
+      ]
+    },
+    {
       "code": "recording-in-progress",
+      "messageId": "go.a9509bfb8109e30f67765840",
       "title": "A recording is in progress",
       "sentence": "a recording is in progress: stop it before running a macro, or the macro would drive the mouse and keyboard into the recording",
       "causes": [
@@ -164,25 +345,42 @@
         "A macro was started from its hotkey or the tray while you were recording."
       ],
       "fix": [
-        "Stop the recording, with the Stop recording button or its stop key, then run the macro."
+        "Stop the recording, with the Stop recording button or by pressing Esc twice, then run the macro."
       ]
     },
     {
       "code": "reference",
+      "messageId": "go.f3411c9a64988ed846992695",
       "title": "A step uses a value that is not there",
-      "sentence": "\u003cstep\u003e uses \u003cvalue\u003e, which is made later / by a step that is not there / inside a lane that may not run.",
+      "sentence": "\u003cstep\u003e uses '\u003cvalue\u003e', which is made inside the Repeat above / in only one lane of the If above / later in the macro / on a path that may not run before this step, so it may not exist here.",
       "causes": [
         "The value is made by a step further down, so it does not exist yet when this step runs.",
-        "The step that makes the value was deleted, or the value is made inside an If or a Repeat and read after it.",
+        "The value is made inside a Repeat, an If lane or a Group and read after it: the Repeat may have run no pass, and an If may have taken the other lane.",
+        "The step that makes the value was deleted.",
         "The value is a different kind than the setting takes, such as text where a number is needed."
       ],
       "fix": [
-        "Pick the value again from the list in the step: it offers only the values that are certain to exist at that point.",
-        "Move the step that makes the value above the one that uses it, or read it inside the same lane."
+        "For a value made in a Repeat, use the Repeat's last one (the message names it, as 'Last Rows'): the issues list swaps it in with one click.",
+        "Move this step into the Repeat or the lane that makes the value, or have both lanes of an If make it and join them.",
+        "Move the step that makes the value above the one that uses it.",
+        "Pick the value again from the list in the step: it offers only the values that are certain to exist at that point."
+      ]
+    },
+    {
+      "code": "remote-desktop",
+      "messageId": "go.b4043ca45256982135e425ec",
+      "title": "The target is inside a remote desktop",
+      "sentence": "This is a remote desktop: Keypress can only find what is on screen (words and pictures), not controls.",
+      "causes": [
+        "A remote desktop client exposes its own window controls, not the controls on the other computer."
+      ],
+      "fix": [
+        "Pick the target again inside the remote desktop. Use visible words or a picture instead of a control's name or identity."
       ]
     },
     {
       "code": "repeat-condition-static",
+      "messageId": "go.b471d8b14b99c839c1925eea",
       "title": "A Repeat's condition cannot change",
       "sentence": "\u003cstep\u003e reads only values made before it, which nothing inside the loop can change.",
       "causes": [
@@ -194,6 +392,7 @@
     },
     {
       "code": "repeat-forever",
+      "messageId": "go.69f32b0ac155e54096ba97c6",
       "title": "A Repeat that never ends",
       "sentence": "\u003cstep\u003e repeats for ever and has no Stop repeating inside it, so only Stop can end it.",
       "causes": [
@@ -205,6 +404,7 @@
     },
     {
       "code": "repeat-items",
+      "messageId": "go.e78b324b7f21e2854a589d55",
       "title": "A Repeat walks the wrong kind of list",
       "sentence": "\u003cstep\u003e walks \u003cvalue\u003e, a list of \u003ckind\u003e, so its items are \u003ckind\u003e, but it is set to walk \u003cother kind\u003e.",
       "causes": [
@@ -216,7 +416,21 @@
       ]
     },
     {
+      "code": "repeated-steps",
+      "messageId": "go.f6607a8f9b44344ec3eb54e2",
+      "title": "The same steps, one after another",
+      "sentence": "\u003cstep\u003e is followed by steps just like it.",
+      "causes": [
+        "A step, or a short run of steps, appears three or more times in a row with the same settings, which is a Repeat written out by hand."
+      ],
+      "fix": [
+        "Put the steps in a Repeat and set how many times, or what to go through.",
+        "If each one differs, a Repeat over a list of the values is shorter and copes with a list that is longer next time."
+      ]
+    },
+    {
       "code": "retry",
+      "messageId": "go.ddfbcc9a09de4932ba4c2099",
       "title": "\"Try again\" is not available on this step",
       "sentence": "\u003cstep\u003e cannot try again: \u003creason\u003e.",
       "causes": [
@@ -228,6 +442,7 @@
     },
     {
       "code": "run-script",
+      "messageId": "go.8620400118edd75a237434cd",
       "title": "A macro runs a PowerShell script",
       "sentence": "\u003cstep\u003e runs a PowerShell script.",
       "causes": [
@@ -239,6 +454,7 @@
     },
     {
       "code": "skipped-node",
+      "messageId": "go.f5faf518833fdab3d5bdf7c2",
       "title": "A step is turned off in a way that cannot work",
       "sentence": "\u003cstep\u003e cannot be turned off.",
       "causes": [
@@ -249,7 +465,34 @@
       ]
     },
     {
+      "code": "start-trigger",
+      "messageId": "go.cc2272e91861374e823d9057",
+      "title": "A Start needs its trigger settings",
+      "sentence": "\u003cstep\u003e: \u003creason\u003e.",
+      "causes": [
+        "A schedule has no valid time, interval or selected weekdays.",
+        "A watched filename pattern uses more than plain * and ? wildcards, or a window trigger has no title words or program name."
+      ],
+      "fix": [
+        "Open Start and complete the settings for its When choice. Use HH:MM times and a plain filename pattern such as *.csv."
+      ]
+    },
+    {
+      "code": "start-with-windows",
+      "messageId": "go.ff30940766e7ee42b656f435",
+      "title": "A Start waits for an event, but Keypress may not be open",
+      "sentence": "\u003cstep\u003e starts this macro on a schedule, when a file arrives, when a window opens or when text is copied, but Keypress only watches while it is open. Turn on Start with Windows in Settings.",
+      "causes": [
+        "A schedule, file, window or clipboard Start only fires while Keypress is running.",
+        "Start with Windows is off, so after the computer restarts Keypress stays closed until someone opens it."
+      ],
+      "fix": [
+        "Open Settings and turn on Start with Windows, or leave Keypress open whenever the macro should start by itself."
+      ]
+    },
+    {
       "code": "stop-repeating",
+      "messageId": "go.0150052fbfa02e33820f29be",
       "title": "Stop repeating is outside a Repeat",
       "sentence": "Stop repeating is not inside a Repeat, so there is nothing for it to stop.",
       "causes": [
@@ -261,6 +504,7 @@
     },
     {
       "code": "structure",
+      "messageId": "go.433c4c496705a852e8de6d83",
       "title": "The steps are not joined up in a way Keypress can run",
       "sentence": "\u003cstep\u003e has \u003cn\u003e lines leaving by \u003cname\u003e: each one can lead to only one step. / \u003cstep\u003e is not connected to anything that starts it, so it would never run.",
       "causes": [
@@ -275,7 +519,44 @@
       ]
     },
     {
+      "code": "target-miss",
+      "messageId": "go.d507bc78cdfd1e4652e2e8b0",
+      "title": "The target could not be found",
+      "sentence": "The target did not match before the step finished looking.",
+      "causes": [
+        "The target may have moved, changed its name or changed its appearance."
+      ],
+      "fix": [
+        "Choose Pick target again on the failed step, then select the target. Its previous ways of finding it are kept below the new ones."
+      ]
+    },
+    {
+      "code": "trigger-folder",
+      "messageId": "go.f4e3d8476d084ae88d0f8e2f",
+      "title": "A watched folder is not available",
+      "sentence": "\u003cstep\u003e watches a folder that is not available. Choose an existing folder before relying on this trigger.",
+      "causes": [
+        "The folder was moved or deleted, or its drive is not connected."
+      ],
+      "fix": [
+        "Open Start and choose an existing folder, or reconnect the drive. Keypress must remain open to watch it."
+      ]
+    },
+    {
+      "code": "trigger-frequent",
+      "messageId": "go.93c83ee2f8ff8e0a31e9def7",
+      "title": "A schedule starts very often",
+      "sentence": "\u003cstep\u003e starts more often than every minute.",
+      "causes": [
+        "The schedule interval is shorter than one minute."
+      ],
+      "fix": [
+        "Use an interval of at least one minute unless the frequent starts are intentional. A busy Start skips its next delivery."
+      ]
+    },
+    {
       "code": "unknown-field",
+      "messageId": "go.f765015af89a258bf47a034e",
       "title": "A step has a setting this version does not know",
       "sentence": "\u003cstep\u003e has a setting called \u003cname\u003e, which this build of Keypress does not know.",
       "causes": [
@@ -289,19 +570,35 @@
     },
     {
       "code": "unknown-node-type",
+      "messageId": "go.5a355a67d0749a073269ef96",
       "title": "A step is not one this version knows",
-      "sentence": "\u003cn\u003e step(s) are of a type this build of Keypress cannot run (\u003cid\u003e (type \u003ctype\u003e)): update Keypress, or remove those steps",
+      "sentence": "\u003cn\u003e step(s) are of a type this build of Keypress cannot run (\u003cid\u003e (type \u003ctype\u003e)): update Keypress, or remove those steps / this macro uses a review-queue step, which this version no longer has: remove it to run the macro",
       "causes": [
         "The macro was made in a newer version of Keypress.",
+        "The macro uses a review-queue step (Add to review queue or Read review queue). Dashboards and review queues were removed; Ask's Pick from a list replaces them.",
         "The macro file was edited by hand, or a step was saved without a type."
       ],
       "fix": [
         "Update Keypress and open the macro again.",
-        "Or delete the steps the message names."
+        "Or delete the steps the message names; a review-queue step cannot be run in any version."
+      ]
+    },
+    {
+      "code": "unknown-window",
+      "messageId": "go.a6745115669fe287aef61105",
+      "title": "The window the macro looks for is not open",
+      "sentence": "\u003cstep\u003e looks for a window or program that is not open now, and no earlier step opens it.",
+      "causes": [
+        "The program is not open yet. Something else may open it before the macro needs it."
+      ],
+      "fix": [
+        "Nothing, if the program will be open when the macro starts.",
+        "Otherwise add an Open app step before this one, so the macro opens it itself."
       ]
     },
     {
       "code": "wait-screen",
+      "messageId": "go.cc2272e91861374e823d9057",
       "title": "A Wait for the screen that cannot finish",
       "sentence": "\u003cstep\u003e: \u003creason\u003e.",
       "causes": [
@@ -314,6 +611,7 @@
     },
     {
       "code": "web-request",
+      "messageId": "go.fc0ca546bc1cb5204b82b9dd",
       "title": "A macro sends a web request",
       "sentence": "\u003cstep\u003e sends a request to \u003chost\u003e.",
       "causes": [

@@ -1,7 +1,10 @@
     const workspace = document.getElementById('workspace');
-    const tour = new URL(location.href).searchParams.has('tour');
+    const pageURL = new URL(location.href);
+    const tour = pageURL.searchParams.has('tour');
     if (tour) {
-      const url = new URL(workspace.src); url.searchParams.set('tour', '1'); workspace.src = url.href;
+      const url = new URL(workspace.src); url.searchParams.set('tour', '1');
+      if (pageURL.searchParams.has('reset')) url.searchParams.set('reset', '1');
+      workspace.src = url.href;
       addEventListener('message', event => {
         if (event.origin !== location.origin || event.data?.channel !== 'keypress-tour') return;
         if (event.source === workspace.contentWindow && ['ready','started','progress','action','finished','stopped','error'].includes(event.data.type))
