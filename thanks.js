@@ -1,5 +1,5 @@
 // The page Stripe Checkout sends a buyer back to (https://keypress.download/thanks.html, set by the
-// account service's checkout route): ?checkout=success, ?checkout=success&credits=150 for added
+// account service's checkout route): ?checkout=success, ?checkout=success&credits=100 for added
 // credits, or ?checkout=cancelled. It reads its own address only: nothing is sent anywhere and no
 // third-party code is involved. Any other address shows the page's neutral state.
 

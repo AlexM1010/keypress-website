@@ -226,12 +226,6 @@ caseTabs.forEach((tab,i)=>{
  });
 });
 
-// Time back: the visitor's own numbers, 21 working days a month.
-const calcTimes=document.getElementById('calc-times'),calcMins=document.getElementById('calc-mins');
-function timeBack(){
- document.getElementById('calc-times-out').textContent=calcTimes.value+'×';
- document.getElementById('calc-mins-out').textContent=calcMins.value+' min';
- const hours=calcTimes.value*calcMins.value*21/60;
- document.getElementById('calc-hours').textContent=hours>=10?String(Math.round(hours)):hours.toFixed(1);
-}
-calcTimes.addEventListener('input',timeBack);calcMins.addEventListener('input',timeBack);timeBack();
+// Estimate net time, including setup and the work that remains.
+import { mountSavingsCalculator } from './savings.mjs';
+mountSavingsCalculator(document);
