@@ -5563,9 +5563,9 @@ IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
 CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ==============================================================================
-Component: go:runtime@go1.27.4
+Component: go:runtime@go1.27.5
 Name: Go runtime and standard library
-Version: go1.27.4
+Version: go1.27.5
 Home: https://go.dev/
 Its source says part of it comes from Thomas Pornin's ecGFp5 (https://github.com/pornin/ecgfp5) and carries no further notice text for it.
 Its source says part of it comes from curve25519-dalek (https://github.com/dalek-cryptography/curve25519-dalek) and carries no further notice text for it.
@@ -5627,9 +5627,9 @@ rights granted to you under this License for this implementation of Go
 shall terminate as of the date such litigation is filed.
 
 ==============================================================================
-Component: data:go:runtime@go1.27.4/src/vendor/golang.org/x/crypto/LICENSE
+Component: data:go:runtime@go1.27.5/src/vendor/golang.org/x/crypto/LICENSE
 Name: Go runtime: src/vendor/golang.org/x/crypto
-Version: go1.27.4
+Version: go1.27.5
 Home: https://go.dev/
 
 --- LICENSE ---
@@ -5688,9 +5688,9 @@ rights granted to you under this License for this implementation of Go
 shall terminate as of the date such litigation is filed.
 
 ==============================================================================
-Component: data:go:runtime@go1.27.4/src/vendor/golang.org/x/net/LICENSE
+Component: data:go:runtime@go1.27.5/src/vendor/golang.org/x/net/LICENSE
 Name: Go runtime: src/vendor/golang.org/x/net
-Version: go1.27.4
+Version: go1.27.5
 Home: https://go.dev/
 
 --- LICENSE ---
@@ -5749,9 +5749,9 @@ rights granted to you under this License for this implementation of Go
 shall terminate as of the date such litigation is filed.
 
 ==============================================================================
-Component: data:go:runtime@go1.27.4/src/vendor/golang.org/x/sys/LICENSE
+Component: data:go:runtime@go1.27.5/src/vendor/golang.org/x/sys/LICENSE
 Name: Go runtime: src/vendor/golang.org/x/sys
-Version: go1.27.4
+Version: go1.27.5
 Home: https://go.dev/
 
 --- LICENSE ---
@@ -5810,9 +5810,9 @@ rights granted to you under this License for this implementation of Go
 shall terminate as of the date such litigation is filed.
 
 ==============================================================================
-Component: data:go:runtime@go1.27.4/src/vendor/golang.org/x/text/LICENSE
+Component: data:go:runtime@go1.27.5/src/vendor/golang.org/x/text/LICENSE
 Name: Go runtime: src/vendor/golang.org/x/text
-Version: go1.27.4
+Version: go1.27.5
 Home: https://go.dev/
 
 --- LICENSE ---
@@ -5902,10 +5902,10 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ==============================================================================
-Component: go:golang.org/x/crypto@v0.58.1-0.20261009181718-2f1f834330b2
+Component: go:golang.org/x/crypto@v0.60.0
 Name: golang.org/x/crypto
-Version: v0.58.1-0.20261009181718-2f1f834330b2
-Home: https://pkg.go.dev/golang.org/x/crypto@v0.58.1-0.20261009181718-2f1f834330b2
+Version: v0.60.0
+Home: https://pkg.go.dev/golang.org/x/crypto@v0.60.0
 Licence: BSD-3-Clause (Go); PATENTS where supplied
 
 --- LICENSE ---
@@ -6088,10 +6088,10 @@ rights granted to you under this License for this implementation of Go
 shall terminate as of the date such litigation is filed.
 
 ==============================================================================
-Component: go:golang.org/x/net@v0.62.0
+Component: go:golang.org/x/net@v0.64.0
 Name: golang.org/x/net
-Version: v0.62.0
-Home: https://pkg.go.dev/golang.org/x/net@v0.62.0
+Version: v0.64.0
+Home: https://pkg.go.dev/golang.org/x/net@v0.64.0
 Licence: BSD-3-Clause (Go); PATENTS where supplied
 
 --- LICENSE ---
@@ -6187,10 +6187,10 @@ THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ==============================================================================
-Component: go:golang.org/x/sync@v0.24.0
+Component: go:golang.org/x/sync@v0.25.0
 Name: golang.org/x/sync
-Version: v0.24.0
-Home: https://pkg.go.dev/golang.org/x/sync@v0.24.0
+Version: v0.25.0
+Home: https://pkg.go.dev/golang.org/x/sync@v0.25.0
 Licence: BSD-3-Clause (Go); PATENTS where supplied
 
 --- LICENSE ---
@@ -6249,10 +6249,10 @@ rights granted to you under this License for this implementation of Go
 shall terminate as of the date such litigation is filed.
 
 ==============================================================================
-Component: go:golang.org/x/sys@v0.49.0
+Component: go:golang.org/x/sys@v0.50.0
 Name: golang.org/x/sys
-Version: v0.49.0
-Home: https://pkg.go.dev/golang.org/x/sys@v0.49.0
+Version: v0.50.0
+Home: https://pkg.go.dev/golang.org/x/sys@v0.50.0
 Licence: BSD-3-Clause (Go); PATENTS where supplied
 
 --- LICENSE ---
@@ -6311,10 +6311,10 @@ rights granted to you under this License for this implementation of Go
 shall terminate as of the date such litigation is filed.
 
 ==============================================================================
-Component: go:golang.org/x/text@v0.43.0
+Component: go:golang.org/x/text@v0.44.0
 Name: golang.org/x/text
-Version: v0.43.0
-Home: https://pkg.go.dev/golang.org/x/text@v0.43.0
+Version: v0.44.0
+Home: https://pkg.go.dev/golang.org/x/text@v0.44.0
 Licence: BSD-3-Clause (Go); PATENTS where supplied
 The country-code domain flag in this module's region table was derived by its authors from IANA's Root Zone Database (https://www.iana.org/domains/root/db). That database states no licence. Only the fact of each country-code domain's delegation is used; no text of the database is included.
 
@@ -10729,7 +10729,7 @@ Repository: https://github.com/sveltejs/zimmerframe
 ==============================================================================
 Component: attribution:whatwg-encoding
 Name: WHATWG Encoding Standard indexes, as carried in golang.org/x/text/encoding
-Version: as carried in golang.org/x/text v0.43.0 (which index dates its generators used is not recorded)
+Version: as carried in golang.org/x/text v0.44.0 (which index dates its generators used is not recorded)
 Home: https://encoding.spec.whatwg.org/
 golang.org/x/text's encoding packages (charmap, htmlindex, japanese, korean, simplifiedchinese, traditionalchinese) ship tables their generators built from the Encoding Standard's index files and encodings.json. The Standard's copyright line and licence statement follow, then the BSD 3-Clause licence that statement names for portions incorporated into source code.
 
