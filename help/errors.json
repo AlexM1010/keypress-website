@@ -157,6 +157,49 @@
       ]
     },
     {
+      "code": "first-run-callee",
+      "messageId": "go.849d9f527873369a9f1f7b7c",
+      "title": "A macro this one runs came from someone else and has to be run once by you first",
+      "sentence": "this macro runs a macro that came from someone else and has not been run yet, so nothing starts it by itself: run that macro once yourself first, from Keypress, its hotkey or the tray",
+      "causes": [
+        "The macro has a Run macro step that runs a saved macro imported from a file or a link, or opened from Community, that has not been run on this computer yet.",
+        "That macro's first run goes one step at a time, with you there to press Next. A schedule, a watch, sign-in, the command line or a connected tool has nobody there, so it does not start this macro until that one has been run."
+      ],
+      "fix": [
+        "Run the macro from someone else once yourself: press Run in Keypress, press its hotkey, or choose it from the tray. Its first run goes one step at a time.",
+        "Running this macro yourself counts too, once the run reaches that macro: it goes one step at a time from there, and doing one step of that macro is its first run."
+      ]
+    },
+    {
+      "code": "first-run-note-unreadable",
+      "messageId": "go.001b675a13fe60f99d8ecda9",
+      "title": "Keypress's note of macros from someone else cannot be read",
+      "sentence": "Keypress could not read its note of the macros from someone else that have not been run yet, so nothing from someone else can be brought in until it is put right. Set the note aside, and Keypress keeps it under another name and starts a new one. Macros from someone else that were brought in before and not yet run are then no longer held to a first run one step at a time, and nothing stops them starting by themselves, as is already so while the note cannot be read",
+      "causes": [
+        "Keypress keeps a note of the macros imported or opened from Community that have not been run yet, so their first run goes one step at a time. That note was damaged, is larger than Keypress reads, or was written by a different version of Keypress.",
+        "Until it can be read, Keypress brings in nothing from someone else, because it could not note that the macro has not been run."
+      ],
+      "fix": [
+        "Choose Set the note aside where the message is shown. Keypress moves the old note to another name beside where it was, never deletes it, and starts a new one.",
+        "Know first what that gives up: macros from someone else that were brought in before and have not been run are no longer held to a first run one step at a time, and nothing stops them starting by themselves. While the note cannot be read, that is already so.",
+        "Then import the file again, or save the copy again."
+      ]
+    },
+    {
+      "code": "first-run-yourself",
+      "messageId": "go.21840cf09c53be0b9a9737b2",
+      "title": "A macro from someone else has to be run once by you first",
+      "sentence": "this macro came from someone else and has not been run yet, so nothing starts it by itself: run it once yourself first, from Keypress, its hotkey or the tray",
+      "causes": [
+        "The macro was imported from a file or a link, or opened from Community, and has not been run on this computer yet.",
+        "Its first run goes one step at a time, with you there to press Next. A schedule, a watch, sign-in, the command line or a connected tool has nobody there, so it does not start the macro until you have run it once."
+      ],
+      "fix": [
+        "Run the macro once yourself: press Run in Keypress, press its hotkey, or choose it from the tray. Its first run goes one step at a time whatever pace is chosen; once you have done one step of it, it starts by itself as it is set to.",
+        "A run of only part of it, such as Run just this or Run from here, does not count."
+      ]
+    },
+    {
       "code": "fixed-coordinate",
       "messageId": "go.75337a3d06710974e9a06329",
       "title": "A step aims at a place on the screen",

@@ -8,7 +8,7 @@
   <meta name="description" content="What each Keypress message means, why it happens and what to do about it.">
   <meta name="theme-color" content="#f5f8fb" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0b121c" media="(prefers-color-scheme: dark)">
-  <link rel="icon" href="../assets/keypress-logo.svg"><link rel="stylesheet" href="../page.css?v=c557371584d879e28457eece4d053829bee7cdc6">
+  <link rel="icon" href="../assets/keypress-logo.svg"><link rel="stylesheet" href="../page.css?v=b29d6e26954fed7e6109615d4d64bd694158ba6b">
   <style>
     .help-content h3{font-size:14px;letter-spacing:1px;text-transform:uppercase;color:var(--link);margin:22px 0 8px}
     .help-content p,.help-content li{line-height:1.7}
@@ -41,6 +41,9 @@
       <li><a href="#elevated-program">A program the macro uses is running as administrator</a></li>
       <li><a href="#empty-flowchart">The macro has no steps</a></li>
       <li><a href="#field-value">A setting has a value it cannot have</a></li>
+      <li><a href="#first-run-callee">A macro this one runs came from someone else and has to be run once by you first</a></li>
+      <li><a href="#first-run-note-unreadable">Keypress&#39;s note of macros from someone else cannot be read</a></li>
+      <li><a href="#first-run-yourself">A macro from someone else has to be run once by you first</a></li>
       <li><a href="#fixed-coordinate">A step aims at a place on the screen</a></li>
       <li><a href="#future-version">The macro was saved by a newer version</a></li>
       <li><a href="#held-at-end">A key or button is held and never let go of</a></li>
@@ -195,6 +198,36 @@
       <ul><li>A number is outside the range the setting allows, or a word is not one of its choices.</li><li>The macro file was edited by hand.</li></ul>
       <h3>What to do</h3>
       <ol><li>Open the step and choose the setting again from its list.</li></ol>
+    </section>
+    <section id="first-run-callee">
+      <h2>A macro this one runs came from someone else and has to be run once by you first</h2>
+      <p class="meta">Error code <code>first-run-callee</code></p>
+      <h3>What Keypress says</h3>
+      <p class="sentence">this macro runs a macro that came from someone else and has not been run yet, so nothing starts it by itself: run that macro once yourself first, from Keypress, its hotkey or the tray</p>
+      <h3>Why it happens</h3>
+      <ul><li>The macro has a Run macro step that runs a saved macro imported from a file or a link, or opened from Community, that has not been run on this computer yet.</li><li>That macro&#39;s first run goes one step at a time, with you there to press Next. A schedule, a watch, sign-in, the command line or a connected tool has nobody there, so it does not start this macro until that one has been run.</li></ul>
+      <h3>What to do</h3>
+      <ol><li>Run the macro from someone else once yourself: press Run in Keypress, press its hotkey, or choose it from the tray. Its first run goes one step at a time.</li><li>Running this macro yourself counts too, once the run reaches that macro: it goes one step at a time from there, and doing one step of that macro is its first run.</li></ol>
+    </section>
+    <section id="first-run-note-unreadable">
+      <h2>Keypress&#39;s note of macros from someone else cannot be read</h2>
+      <p class="meta">Error code <code>first-run-note-unreadable</code></p>
+      <h3>What Keypress says</h3>
+      <p class="sentence">Keypress could not read its note of the macros from someone else that have not been run yet, so nothing from someone else can be brought in until it is put right. Set the note aside, and Keypress keeps it under another name and starts a new one. Macros from someone else that were brought in before and not yet run are then no longer held to a first run one step at a time, and nothing stops them starting by themselves, as is already so while the note cannot be read</p>
+      <h3>Why it happens</h3>
+      <ul><li>Keypress keeps a note of the macros imported or opened from Community that have not been run yet, so their first run goes one step at a time. That note was damaged, is larger than Keypress reads, or was written by a different version of Keypress.</li><li>Until it can be read, Keypress brings in nothing from someone else, because it could not note that the macro has not been run.</li></ul>
+      <h3>What to do</h3>
+      <ol><li>Choose Set the note aside where the message is shown. Keypress moves the old note to another name beside where it was, never deletes it, and starts a new one.</li><li>Know first what that gives up: macros from someone else that were brought in before and have not been run are no longer held to a first run one step at a time, and nothing stops them starting by themselves. While the note cannot be read, that is already so.</li><li>Then import the file again, or save the copy again.</li></ol>
+    </section>
+    <section id="first-run-yourself">
+      <h2>A macro from someone else has to be run once by you first</h2>
+      <p class="meta">Error code <code>first-run-yourself</code></p>
+      <h3>What Keypress says</h3>
+      <p class="sentence">this macro came from someone else and has not been run yet, so nothing starts it by itself: run it once yourself first, from Keypress, its hotkey or the tray</p>
+      <h3>Why it happens</h3>
+      <ul><li>The macro was imported from a file or a link, or opened from Community, and has not been run on this computer yet.</li><li>Its first run goes one step at a time, with you there to press Next. A schedule, a watch, sign-in, the command line or a connected tool has nobody there, so it does not start the macro until you have run it once.</li></ul>
+      <h3>What to do</h3>
+      <ol><li>Run the macro once yourself: press Run in Keypress, press its hotkey, or choose it from the tray. Its first run goes one step at a time whatever pace is chosen; once you have done one step of it, it starts by itself as it is set to.</li><li>A run of only part of it, such as Run just this or Run from here, does not count.</li></ol>
     </section>
     <section id="fixed-coordinate">
       <h2>A step aims at a place on the screen</h2>
